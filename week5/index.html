@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>旅行风格测试</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -27,16 +28,114 @@
       text-align: center;
     }
 
-    p {
-      line-height: 1.7;
+    .question {
+      background: #f8f8f5;
+      padding: 18px;
+      margin: 18px 0;
+      border-radius: 10px;
+    }
+
+    .question h3 {
+      margin-top: 0;
+    }
+
+    .choice {
+      display: block;
+      padding: 10px;
+      margin: 8px 0;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
     }
   </style>
 </head>
+
 <body>
   <div class="container">
     <h1>旅行风格测试</h1>
-    <p>通过几个简单的问题，看看你属于哪一种旅行风格！</p>
+    <p>通过下面6个问题，看看你属于哪一种旅行风格！</p>
+
+    <div id="questions"></div>
   </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: "planning",
+        title: "1. 出发旅行前，你会？",
+        choices: [
+          "提前制定详细计划",
+          "到了目的地再决定"
+        ]
+      },
+      {
+        id: "cafe",
+        title: "2. 旅行时你更喜欢？",
+        choices: [
+          "安静舒适的咖啡馆",
+          "热闹有趣的当地街区"
+        ]
+      },
+      {
+        id: "road",
+        title: "3. 遇到陌生的小路，你会？",
+        choices: [
+          "按照原计划继续走",
+          "好奇地走进去看看"
+        ]
+      },
+      {
+        id: "hotel",
+        title: "4. 选择住宿时，你更重视？",
+        choices: [
+          "舒适度和便利性",
+          "地理位置和独特体验"
+        ]
+      },
+      {
+        id: "rain",
+        title: "5. 旅行当天突然下雨，你会？",
+        choices: [
+          "按照备用计划活动",
+          "临时寻找新的体验"
+        ]
+      },
+      {
+        id: "memory",
+        title: "6. 旅行结束后，你最期待？",
+        choices: [
+          "好好休息，整理照片",
+          "计划下一次新的旅行"
+        ]
+      }
+    ];
+
+    const questionsDiv = document.getElementById("questions");
+
+    QUESTIONS.forEach((question) => {
+      const section = document.createElement("div");
+      section.className = "question";
+
+      const title = document.createElement("h3");
+      title.textContent = question.title;
+      section.appendChild(title);
+
+      question.choices.forEach((choice, index) => {
+        const label = document.createElement("label");
+        label.className = "choice";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = question.id;
+        radio.value = index;
+
+        label.appendChild(radio);
+        label.append(" " + choice);
+        section.appendChild(label);
+      });
+
+      questionsDiv.appendChild(section);
+    });
+  </script>
 </body>
 </html>
-
