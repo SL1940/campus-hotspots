@@ -151,3 +151,40 @@
 
   * 별도의 이미지나 소리를 사용하지 않았습니다.
   * Canvas로 게임 화면을 직접 구성했습니다.
+
+
+
+## Week 5: Travel Style Quiz
+
+### Project Introduction
+This project is a simple travel style quiz for university students.
+
+Users answer 6 questions and get one of three travel styles:
+- Slow Planner
+- Balanced Traveler
+- Free Explorer
+
+### Main Features
+- Answer 6 travel questions.
+- Calculate the result based on the answers.
+- Save unfinished answers using sessionStorage.
+- Save completed results using localStorage.
+- View and delete history records.
+- Compare the answers of two players.
+
+### Storage
+- sessionStorage saves the current quiz draft.
+- localStorage saves completed quiz records.
+- The history keeps up to 20 records.
+
+### Creative Element
+The quiz gives each user a travel style and a short description.
+
+### Testing
+- Tested saving answers after refreshing the page.
+- Tested completing the quiz and saving history.
+- Tested deleting individual and all history records.
+- Tested comparing two players.
+
+### AI Usage
+AI was used to help with code examples and explanations. I edited and tested the code myself.
